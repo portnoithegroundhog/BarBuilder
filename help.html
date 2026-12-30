@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar Builder help</title>
+<style>
+  :root{--cream:#faf3e3;--teal:#0e5a4d;--coral:#e4572e;--ink:#21312c;--muted:#5c6f68}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif}
+  main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:var(--teal);margin:0}
+  h1{font-size:2.4rem;margin:.2rem 0 .4rem}
+  .rule{height:3px;background:var(--teal);margin:1rem 0 1.4rem;position:relative}
+  .rule .dot{position:absolute;left:0;top:-4px;width:11px;height:11px;border-radius:50%;background:var(--coral)}
+  .open{display:inline-block;background:var(--teal);color:var(--cream);text-decoration:none;
+    padding:.7rem 1.4rem;border-radius:.5rem;font-size:1.05rem;margin:.4rem 0 1.6rem}
+  .open:hover{background:var(--coral)}
+  h2{color:var(--teal);margin:2rem 0 .5rem;font-size:1.35rem}
+  ul{padding-left:1.2rem}
+  li{margin:.3rem 0}
+  code{background:#efe4cb;padding:.05rem .35rem;border-radius:.3rem;font-size:.92em}
+  .contents{background:#fff8ea;border:1px solid #e3d5b5;border-radius:.6rem;padding:1rem 1.4rem}
+  .contents a{color:var(--teal)}
+  footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+  footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">New Scales to Play With</p>
+  <h1>Bar Builder help</h1>
+  <div class="rule" aria-hidden="true"><span class="dot"></span></div>
+  <p>Build music bar by bar and phrase by phrase, in any scale — then print
+  sheet music, engrave it in Frescobaldi, or export MIDI, JSON, and audio.</p>
+  <a class="open" href="index.html">Open Bar Builder &rarr;</a>
+
+  <div class="contents">
+    <strong>Contents</strong>
+    <ul>
+      <li><a href="#editor">The editor</a></li>
+      <li><a href="#playin">Playing in: charcoal, then paint</a></li>
+      <li><a href="#phrases">Phrases, saving, assembling</a></li>
+      <li><a href="#transport">Transport, tempo, keys</a></li>
+      <li><a href="#exports">Exports</a></li>
+      <li><a href="#score">Sheet music: print and play</a></li>
+    </ul>
+  </div>
+
+  <h2 id="editor">The editor</h2>
+  <p>The editor is at the very bottom of the page; the finished list builds
+  upward above it like a typewriter. A phrase holds up to 32 bars. Each bar
+  has a melody row and an independent drum shadow-bar filled with its own
+  fractions, so hats can tick under a held note. Pick a duration, assign a
+  scale degree and a drum hit; the remaining fraction is always shown and a
+  bar cannot overfill. No pitch means a rest; no drum means a drum rest.</p>
+  <p>Pitches are scale degrees against the step-pattern box. Pattern numbers
+  are EDO steps summing to the EDO, never cents, with the conversion shown.
+  <strong>Finish bar when</strong> can be manual, melody full, drums full,
+  either, or both — melody-only and drums-only bars are first-class.</p>
+
+  <h2 id="playin">Playing in: charcoal, then paint</h2>
+  <p>Four keyboard rows, each its own octave, degrees cycling against the
+  pattern. <strong>Play into phrase</strong> records with count-in and a click
+  that cannot be fully muted; monitor raw or snapped, and calibrate latency
+  by tapping along. The take is a charcoal sketch, kept visible and never
+  overwritten. Paint over it: nudge the attack, chop or extend the end, snap
+  the attack, choose the ending by ear from candidates, make a gap, delete,
+  undo. The end matters as much as the attack. Deviation feedback shows your
+  timing in milliseconds, with no grade.</p>
+
+  <h2 id="phrases">Phrases, saving, assembling</h2>
+  <ul>
+    <li><code>Enter</code> pushes the phrase; <code>Shift+Enter</code> pushes
+    a copy and keeps editing, for variations.</li>
+    <li>Filename, structural part label, and bar number travel with every
+    phrase; labels relabel in place, each copy independent.</li>
+    <li>Save on push is optional; manual Save phrase and Save section buttons
+    and per-record delete are there too.</li>
+    <li><strong>Push to list</strong> on a saved phrase appends it to the
+    playlist as its own section. Make the parts, then assemble the song in
+    any order.</li>
+    <li>Work autosaves in your browser and restores on reload. Only
+    <strong>Download save file</strong> writes a file; <strong>Open save
+    file</strong> reads one back; <strong>Clear everything</strong> wipes the
+    deck after naming what goes.</li>
+  </ul>
+
+  <h2 id="transport">Transport, tempo, keys</h2>
+  <ul>
+    <li><code>\</code> toggles the phrase loop; <code>Shift+\</code> plays the
+    bar under the cursor. Each loop pass re-reads the phrase.</li>
+    <li>BPM slider, number box, presets, and tap tempo all agree; tempo locks
+    during a take.</li>
+    <li>Playback speed is separate: compose slowly, finish at normal BPM.
+    Exports and the 600-second ceiling always use finish BPM.</li>
+    <li>Volume is monitoring only; WAV exports render at their own level.</li>
+  </ul>
+
+  <h2 id="exports">Exports</h2>
+  <p>Playlist plus phrase, playlist only, or phrase only, with an
+  include-drums toggle, named by filename and bar count at finish BPM:
+  sheet music, LilyPond for Frescobaldi (version and annotation-density
+  selectors, exact cents in the header table), MIDI with per-note pitch bend
+  and drums on channel 10, MusicXML with fractional alter, Composer and Stack
+  JSON with exact frequencies, Portable Sequence JSON, and WAV mix and stems.
+  Thirty-two synthesized voices, chosen per part, sound everywhere including
+  WAV.</p>
+
+  <h2 id="score">Sheet music: print and play</h2>
+  <p>Horizontal is seconds, blank is silence. D-wedge noteheads — vertical
+  attack edge, duration tail — or the Flagged scheme with hollow whole/half
+  heads and standard flags. Head width is capped at the shortest note in the
+  piece. Two tied sliders set print scale: inches per bar and seconds per
+  inch, with an Auto button and an engineering-paper grid (light every
+  second, bolder at barlines, boldest at sections) whose darkness you can
+  adjust. Letter, A4, or 8x10; black-on-white print with exact page setup;
+  Save as PDF is the PDF route. Play score follows with a playhead, and
+  clicking a section plays from there.</p>
+
+  <footer>Part of <a href="https://signpost.egs3.dev/">The Signpost</a> —
+  instruments and calculators for playing with new scales.</footer>
+</main>
+</body>
+</html>
