@@ -5,7 +5,7 @@ note duration, assign a scale degree and a drum hit, push finished phrases to
 a list, assemble a song from saved parts, and export sheet music, MIDI,
 LilyPond, JSON, and audio.
 
-Live at [barbuilder.egs3.dev](https://barbuilder.egs3.dev/). It is one
+Live at [bars.egs3.dev](https://bars.egs3.dev/). It is one
 self-contained HTML page: open `index.html` in any modern browser, including
 straight from disk. Nothing is uploaded anywhere; your work autosaves in your
 browser's local storage.
